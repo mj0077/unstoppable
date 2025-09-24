@@ -1,0 +1,394 @@
+$font-poppins: "Poppins";
+$color-primary: #6358DC;
+$color-text: #1C1B1F;
+$color-bg: #F4F4F4;
+$color-card: #FFF;
+$color-border: #E2E2E2;
+$color-separator: #BFBFBF;
+
+// Fonts
+@font-face {
+  font-family: "Poppins";
+  src: url("./assets/fonts/poppins.black.ttf") format("truetype");
+  font-weight: 900;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("./assets/fonts/poppins.bold.ttf") format("truetype");
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("./assets/fonts/poppins.medium.ttf") format("truetype");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("./assets/fonts/poppins.regular.ttf") format("truetype");
+  font-weight: 400;
+}
+
+// Resets
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+}
+
+:root {
+  font-family: $font-poppins;
+  font-weight: 400;
+}
+
+/* LOGIN PAGE */
+#main {
+  background: $color-bg;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 2rem 3rem;
+  height: fit-content;
+}
+
+.left {
+  width: 50%;
+  margin-left: -50px;
+
+  img {
+    scale: 0.7;
+  }
+}
+
+.right {
+  background: $color-card;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid $color-border;
+  border-radius: 12px;
+  padding: 2rem 2rem;
+  min-width: 40%;
+
+  h2 {
+    font-weight: 400;
+
+    .highlight {
+      color: $color-primary;
+      font-weight: 900;
+      font-size: 2.5rem;
+      line-height: 0.8;
+    }
+  }
+
+  form {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    .btn-login {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid #e2e2e2;
+      box-shadow: 0 4px 14px #0001;
+      font-family: $font-poppins;
+      font-weight: 500;
+      color: $color-text;
+      cursor: pointer;
+    }
+
+    .separator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+      margin: 5px 0;
+
+      span {
+        background: $color-separator;
+        width: 50%;
+        height: 1px;
+      }
+
+      p {
+        font-size: 13px;
+      }
+    }
+
+    label.form-label {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-radius: 10px;
+      background: $color-bg;
+      padding: 8px 15px;
+
+      svg {
+        flex: 0 0 auto;
+      }
+
+      input {
+        flex: 1;
+        border: none;
+        background: transparent;
+        padding: 8px;
+        outline: none;
+        font-family: $font-poppins;
+        font-size: 12px;
+        font-weight: 700;
+        margin-top: 10px;
+        border-radius: 10px;
+
+        &:focus {
+          outline: none;
+          box-shadow: none;
+        }
+
+        // Float label on focus or when not empty
+        &:focus+span,
+        &:not(:placeholder-shown)+span {
+          top: 15px;
+          font-size: 12px;
+          padding: 0 4px;
+        }
+      }
+
+      span {
+        position: absolute;
+        left: 45px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: $color-text;
+        transition: all 160ms ease;
+        pointer-events: none;
+      }
+
+      .toggle-visibility {
+        background: transparent;
+        border: none;
+        padding: 4px;
+        cursor: pointer;
+
+        &:focus {
+          outline: none;
+        }
+      }
+    }
+
+    .error-message {
+      color: #f00;
+      font-size: 12px;
+      margin-top: -10px;
+    }
+
+    // Hide default Edge/IE reveal + clear buttons and normalize
+    input[type="password"] {
+      appearance: none;
+
+      &::-ms-reveal,
+      &::-ms-clear {
+        display: none;
+      }
+    }
+
+    .remember-and-forgot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin: 5px 0;
+
+      label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        >input[type="checkbox"] {
+          background: #D9D9D9;
+          border: none;
+        }
+      }
+
+      a {
+        text-decoration: none;
+        color: $color-primary;
+      }
+    }
+
+    .btn-submit {
+      background: $color-primary;
+      padding: 15px 0;
+      border-radius: 7px;
+      border: none;
+      color: white;
+      font-family: $font-poppins;
+      font-weight: 500;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+
+      ~p {
+        margin: 0 auto;
+        font-size: 11px;
+
+        a {
+          text-decoration: none;
+          color: $color-primary;
+        }
+      }
+    }
+  }
+}
+
+/* WELCOME PAGE */
+#welcome {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2rem;
+
+  .highlight {
+    color: $color-primary;
+    font-weight: 900;
+    font-size: 2.5rem;
+    margin-top: 0;
+  }
+
+  h2 {
+    font-size: 1.9rem;
+    font-weight: 400;
+    text-align: center;
+
+  }
+
+  .profile-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    border: #E2E2E2;
+    box-shadow: 0 4px 14px #0002;
+    padding: 1rem 2.5rem;
+    max-width: 15%;
+    margin: 50px 0;
+
+    img {
+      border-radius: 50%;
+      aspect-ratio: 1;
+      width: 80%;
+      object-fit: cover;
+      background-position: -500px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #6358DC;
+      margin-bottom: 5px;
+    }
+
+    p {
+      font-size: 9.5px;
+    }
+
+    .btn-logout {
+      background: #6358DC;
+      color: #fff;
+      padding: 0.75rem 2.2rem;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      border-radius: 12.5px;
+      font-size: 10px;
+      font-weight: 500;
+      font-family: "Poppins";
+      margin-top: 12px;
+      cursor: pointer;
+    }
+  }
+}
+
+
+// MEDIA QUERIES
+
+@media screen and (min-width:2560px) {
+  body {
+    font-size: 20px;
+  }
+
+  #welcome {
+    .profile-card {
+      h2{
+        font-size: 30px;
+      }
+    }
+  }
+}
+
+@media screen and (max-width:1024px) {
+  body {
+    font-size: 14px;
+  }
+
+  #main {
+    padding: 1rem 0;
+  }
+
+  .left {
+    width: 40%;
+
+    img {
+      width: 100%;
+    }
+  }
+
+  #welcome {
+    .profile-card {
+      min-width: 220px
+    }
+  }
+
+}
+
+@media screen and (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+
+  .left {
+    display: none;
+  }
+
+}
+
+@media screen and (max-width: 320px) {
+  body {
+    font-size: 13px;
+  }
+
+  .right {
+    scale: 0.9;
+
+    .toggle-visibility {
+      transform: translateX(-25px);
+    }
+
+  }
+
+}
